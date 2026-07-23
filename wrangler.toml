@@ -1,23 +1,7 @@
 name = "dashboard-frete"
-compatibility_date = "2024-11-01"
+compatibility_date = "2026-07-23"
 pages_build_output_dir = "dist"
 
-# Binding do KV Namespace usado pelas Pages Functions (produtos, cache de
-# frete, rate-limit de login). O Cloudflare Pages passou a gerenciar
-# bindings via este arquivo em vez do painel visual — por isso o binding é
-# declarado tanto no nível padrão quanto explicitamente para os ambientes
-# de produção e preview (ainda existe só um namespace criado, então os
-# três apontam para o mesmo id por enquanto).
 [[kv_namespaces]]
-binding = "DASHBOARD_KV"
-id = "4b13d7a8fc5748709b7544eef20a6d43"
-
-[env.production]
-[[env.production.kv_namespaces]]
-binding = "DASHBOARD_KV"
-id = "4b13d7a8fc5748709b7544eef20a6d43"
-
-[env.preview]
-[[env.preview.kv_namespaces]]
 binding = "DASHBOARD_KV"
 id = "4b13d7a8fc5748709b7544eef20a6d43"
