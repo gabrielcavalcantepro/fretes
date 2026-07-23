@@ -1,0 +1,16 @@
+/* Logo horizontal: altura limitada, largura livre, sem distorcer
+   independentemente da proporção do arquivo enviado. */
+.logo {
+  display: block;
+  height: clamp(28px, 6vw, 40px);
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+}
+
+.logo--fallback {
+  font-weight: 700;
+  font-size: clamp(1rem, 3vw, 1.15rem);
+  color: var(--color-text);
+  letter-spacing: -0.01em;
+}

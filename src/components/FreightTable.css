@@ -1,0 +1,95 @@
+.freight-table-wrapper {
+  overflow: auto;
+  /* Altura limitada para o cabeçalho conseguir ficar sticky de verdade: sem
+     isso, o wrapper cresce junto com o conteúdo e nunca chega a rolar
+     internamente, então "sticky" não tem contra o que grudar. */
+  max-height: 70vh;
+}
+
+.freight-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.freight-table th,
+.freight-table td {
+  text-align: center;
+  padding: 0.65rem 0.9rem;
+  white-space: nowrap;
+}
+
+.freight-table th {
+  font-size: 0.78rem;
+  color: var(--color-text);
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  background: var(--color-surface);
+  border-bottom: 2px solid var(--color-border);
+  z-index: 2;
+}
+
+.freight-table__col-carrier {
+  display: block;
+  font-size: 0.68rem;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.freight-table__col-service {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.freight-table th.freight-table__state-col,
+.freight-table td.freight-table__state-col {
+  text-align: right;
+  font-weight: 500;
+  position: sticky;
+  left: 0;
+}
+
+.freight-table th.freight-table__state-col {
+  background: var(--color-surface);
+  z-index: 3;
+}
+
+.freight-table__uf {
+  color: var(--color-text-muted);
+  font-weight: 400;
+}
+
+/* Zebra striping: uma linha mais escura, a próxima mais clara. */
+.freight-table tbody tr:nth-child(odd) td {
+  background: var(--color-surface);
+}
+
+.freight-table tbody tr:nth-child(even) td {
+  background: var(--color-bg);
+}
+
+.freight-table tbody tr:hover td {
+  background: var(--color-surface-hover);
+}
+
+.freight-table td.freight-table__cell--unavailable {
+  color: var(--color-text-muted);
+  font-style: italic;
+}
+
+.freight-table td.freight-table__cell--average {
+  font-weight: 600;
+}
+
+.freight-table tbody tr.freight-table__row--error td {
+  background: var(--color-danger-bg);
+}
+
+.freight-table td.freight-table__error-cell {
+  text-align: left;
+  white-space: normal;
+  color: var(--color-danger);
+  font-weight: 500;
+}

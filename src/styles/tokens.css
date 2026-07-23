@@ -1,0 +1,45 @@
+/* Tokens de marca — única fonte de verdade para cores. Ajuste aqui, não
+   espalhado pelo código, caso a identidade visual mude no futuro.
+
+   Tema escuro: #151515 é o fundo principal de toda a interface (telas,
+   cards, tabela), não só uma cor de texto/detalhe. #FAD214 continua como
+   destaque. Valores de texto/muted foram calculados para manter contraste
+   WCAG AA (>= 4.5:1) contra os fundos escuros usados abaixo. */
+:root {
+  /* Cores de marca (spec seção 8) */
+  --color-dark: #151515;
+  --color-accent: #fad214;
+
+  /* Fundos escuros — camadas de elevação sutil sobre a base #151515 */
+  --color-bg: #151515;
+  --color-surface: #1e1e1e;
+  --color-surface-hover: #272727;
+  --color-border: #383838;
+
+  /* Texto sobre fundo escuro (contraste verificado contra --color-surface) */
+  --color-text: #f2f2f0;
+  --color-text-muted: #a3a3a0; /* ~6.5:1 contra #1e1e1e, ~6:1 contra #151515 */
+
+  --color-danger: #ff6b6b;
+  --color-danger-bg: #3a1f1f;
+  --color-warning: #ffb74d;
+  --color-warning-bg: #3d2e0a;
+  --color-success: #6fcf7a;
+
+  /* Derivados */
+  --color-accent-hover: #e6c012;
+  --color-on-accent: #151515; /* texto escuro sobre o amarelo de destaque */
+
+  --font-family: "Poppins", system-ui, sans-serif;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* Sombras mais opacas que o próprio fundo escuro, para ainda criar
+     profundidade perceptível sob cards elevados. */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.55);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, 0.5), 0 2px 6px rgba(0, 0, 0, 0.45);
+
+  --header-height: 64px;
+}

@@ -1,0 +1,28 @@
+{
+  "name": "dashboard-frete",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "pages:build": "npm run build",
+    "pages:dev": "npm run build && wrangler pages dev dist --kv=DASHBOARD_KV --compatibility-date=2024-11-01",
+    "hash-password": "node scripts/hash-password.mjs",
+    "typecheck": "tsc -b --noEmit"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241127.0",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "typescript": "^5.6.3",
+    "vite": "^6.0.3",
+    "wrangler": "^3.90.0"
+  }
+}
