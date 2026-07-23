@@ -2,16 +2,22 @@ name = "dashboard-frete"
 compatibility_date = "2024-11-01"
 pages_build_output_dir = "dist"
 
-# Este arquivo é opcional: só é necessário se você optar por fazer deploy
-# via `wrangler pages deploy` em vez de conectar o repositório GitHub
-# diretamente no painel do Cloudflare Pages (fluxo recomendado no README).
-#
-# O binding do KV Namespace usado em produção deve ser configurado no painel
-# do Cloudflare Pages (Settings > Functions > KV namespace bindings) com o
-# nome exato "DASHBOARD_KV". Se preferir gerenciar via Wrangler, descomente
-# e preencha o bloco abaixo com o `id` retornado por:
-#   wrangler kv namespace create DASHBOARD_KV
-#
-# [[kv_namespaces]]
-# binding = "DASHBOARD_KV"
-# id = "COLOQUE_AQUI_O_ID_DO_NAMESPACE"
+# Binding do KV Namespace usado pelas Pages Functions (produtos, cache de
+# frete, rate-limit de login). O Cloudflare Pages passou a gerenciar
+# bindings via este arquivo em vez do painel visual — por isso o binding é
+# declarado tanto no nível padrão quanto explicitamente para os ambientes
+# de produção e preview (ainda existe só um namespace criado, então os
+# três apontam para o mesmo id por enquanto).
+[[kv_namespaces]]
+binding = "DASHBOARD_KV"
+id = "4b13d7a8fc5748709b7544eef20a6d43"
+
+[env.production]
+[[env.production.kv_namespaces]]
+binding = "DASHBOARD_KV"
+id = "4b13d7a8fc5748709b7544eef20a6d43"
+
+[env.preview]
+[[env.preview.kv_namespaces]]
+binding = "DASHBOARD_KV"
+id = "4b13d7a8fc5748709b7544eef20a6d43"
